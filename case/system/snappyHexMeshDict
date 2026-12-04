@@ -1,0 +1,23 @@
+FoamFile{version 2.0;format ascii;class dictionary;object snappyHexMeshDict;}
+castellatedMesh true; snap true; addLayers false;
+geometry {
+ body.stl {type triSurfaceMesh; name body;}
+ crest.stl {type triSurfaceMesh; name crest;}
+ spine.stl {type triSurfaceMesh; name spine;}
+ near {type searchableBox; min (-0.45 -0.22 -0.15); max (0.9 0.22 0.78);}
+ wake {type searchableBox; min (-0.6 -0.4 -0.3); max (2.5 0.4 0.95);}
+};
+castellatedMeshControls {
+ maxLocalCells 2000000; maxGlobalCells 4000000; minRefinementCells 10; maxLoadUnbalance 0.10; nCellsBetweenLevels 3;
+ features ();
+ refinementSurfaces { body {level (4 4); patchInfo{type wall;}} crest {level (4 4); patchInfo{type wall;}} spine {level (4 4); patchInfo{type wall;}} }
+ resolveFeatureAngle 30;
+ refinementRegions { near {mode inside; levels ((1E15 3));} wake {mode inside; levels ((1E15 2));} }
+ locationInMesh (-1.234 0.913 1.271);
+ allowFreeStandingZoneFaces true;
+}
+snapControls { nSmoothPatch 3; tolerance 2.0; nSolveIter 50; nRelaxIter 5; nFeatureSnapIter 5; implicitFeatureSnap true; explicitFeatureSnap false; multiRegionFeatureSnap false; }
+addLayersControls { relativeSizes true; layers {} expansionRatio 1.2; finalLayerThickness 0.3; minThickness 0.1; nGrow 0; featureAngle 60; nRelaxIter 3; nSmoothSurfaceNormals 1; nSmoothNormals 3; nSmoothThickness 10; maxFaceThicknessRatio 0.5; maxThicknessToMedialRatio 0.3; minMedianAxisAngle 90; nBufferCellsNoExtrude 0; nLayerIter 50; }
+meshQualityControls { #include "meshQualityDict"
+ nSmoothScale 4; errorReduction 0.75; relaxed { maxNonOrtho 75; } }
+mergeTolerance 1e-6;

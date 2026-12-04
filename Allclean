@@ -1,0 +1,6 @@
+#!/bin/bash
+# Remove mesh, solution and post-processing output from the case (keeps setup files and results/).
+cd "$(dirname "$0")/case" || exit 1
+rm -rf 0 [1-9]* processor* VTK constant/polyMesh constant/triSurface constant/extendedFeatureEdgeMesh postProcessing log.* wallgeom.pkl
+sed -i "s/^endTime .*/endTime           1200;/; s/^writeInterval .*/writeInterval     20;/" system/controlDict
+echo "case cleaned"

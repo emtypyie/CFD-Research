@@ -1,0 +1,40 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Agamemnon helmet CFD - controlDict
+  Steady incompressible RANS (simpleFoam, k-omega SST), U = 8 m/s along +x.
+  Allrun runs this in two stages by editing endTime/writeInterval:
+    stage 1: 0 -> 700 iterations, write only at the end
+    stage 2: 700 -> 1200, write every 20 iterations (samples for averaging)
+  Forces are integrated afterwards by `python -m agamemnon_cfd forces`
+  (the forces function object crashes in the Ubuntu-packaged OpenFOAM v1912).
+\*---------------------------------------------------------------------------*/
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+
+application       simpleFoam;
+startFrom         latestTime;
+startTime         0;
+stopAt            endTime;
+endTime           1200;
+deltaT            1;
+writeControl      timeStep;
+writeInterval     20;
+purgeWrite        0;
+writeFormat       ascii;      // ascii so the Python post-processor can read fields
+writePrecision    8;
+writeCompression  off;
+runTimeModifiable true;
+
+// On an OpenFOAM build where function objects work, you can uncomment this
+// for a live drag log as a cross-check of the Python integration.
+// functions
+// {
+//     forceCoeffs
+//     {
+//         type        forceCoeffs;
+//         libs        ("libforces.so");
+//         patches     (body crest spine);
+//         rho         rhoInf;  rhoInf 1.225;
+//         CofR        (0 0 0);
+//         liftDir     (0 0 1); dragDir (1 0 0); pitchAxis (0 1 0);
+//         magUInf     8;  lRef 0.38;  Aref 0.085775;
+//     }
+// }

@@ -1,0 +1,3 @@
+FoamFile{version 2.0;format ascii;class dictionary;object k; class volScalarField;}
+dimensions [0 2 -2 0 0 0 0]; internalField uniform 0.0096;
+boundaryField{ inlet{type fixedValue; value uniform 0.0096;} outlet{type inletOutlet; inletValue uniform 0.0096; value uniform 0.0096;} sides{type slip;} "(body|crest|spine)"{type kqRWallFunction; value uniform 0.0096;} }

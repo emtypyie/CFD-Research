@@ -1,0 +1,9 @@
+{
+  "title": "Agamemnon helmet CFD: OpenFOAM case, post-processing code and results",
+  "upload_type": "software",
+  "description": "Steady RANS (k-omega SST) OpenFOAM study of the crested helmet of King Agamemnon (Christopher Nolan's The Odyssey) at 8 m/s: geometry preparation, meshing, force/moment integration, grid-convergence (GCI) study, sphere validation case and a 0-90 degree yaw sweep with a head-and-shoulders mannequin.",
+  "creators": [{"name": "Das, Subhadeep", "affiliation": "Emtypyie&Co; Visrodeck Technologies", "orcid": "0009-0008-8412-6239"}],
+  "license": "MIT",
+  "keywords": ["CFD", "OpenFOAM", "aerodynamics", "helmet", "k-omega SST", "grid convergence"],
+  "access_right": "open"
+}

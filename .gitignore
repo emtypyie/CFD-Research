@@ -1,0 +1,19 @@
+# source geometry (71 MB) - keep locally in geometry/
+geometry/*.stl
+# OpenFOAM output
+case/0/
+case/[1-9]*/
+case/processor*/
+case/VTK/
+case/postProcessing/
+case/constant/polyMesh/
+case/constant/triSurface/
+case/constant/extendedFeatureEdgeMesh/
+case/log.*
+case/wallgeom.pkl
+# python
+__pycache__/
+*.egg-info/
+.venv/
+studies/cases/
+studies/all.log

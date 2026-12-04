@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Agamemnon helmet CFD: OpenFOAM case and Python post-processing"
+type: software
+authors:
+  - family-names: Das
+    given-names: Subhadeep
+    alias: emtypyie
+    affiliation: "Emtypyie&Co; Visrodeck Technologies"
+    orcid: "https://orcid.org/0009-0008-8412-6239"
+version: 1.1.0
+date-released: 2026-12-04
+license: MIT
+keywords: [CFD, OpenFOAM, aerodynamics, helmet, k-omega SST, bluff body]

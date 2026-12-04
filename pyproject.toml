@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agamemnon-cfd"
+version = "1.0.0"
+description = "CFD analysis of King Agamemnon's helmet from Christopher Nolan's The Odyssey (OpenFOAM + Python post-processing)"
+authors = [{ name = "Subhadeep Das (emtypyie)" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "trimesh>=4.0", "matplotlib>=3.7", "pyvista>=0.43", "pillow>=10.0"]
+
+[project.scripts]
+agamemnon-cfd = "agamemnon_cfd.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

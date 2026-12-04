@@ -1,0 +1,30 @@
+#!/bin/bash
+# Full pipeline: geometry -> mesh -> solve -> post-process.
+# Usage: ./Allrun [-np N]      (default N = 2; needs OpenFOAM v1912+ (ESI) sourced, Python env from requirements.txt)
+set -euo pipefail
+cd "$(dirname "$0")"
+NP=2; [ "${1:-}" = "-np" ] && NP="$2"
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+command -v simpleFoam >/dev/null || { echo "OpenFOAM not sourced (e.g. source /usr/share/openfoam/etc/bashrc)"; exit 1; }
+log() { echo "== $*"; }
+
+log "1/6 geometry";      python3 -m agamemnon_cfd prep
+cd case
+rm -rf 0 && cp -r 0.orig 0
+log "2/6 blockMesh";     blockMesh > log.blockMesh 2>&1
+log "3/6 snappyHexMesh"; snappyHexMesh -overwrite > log.snappyHexMesh 2>&1
+checkMesh > log.checkMesh 2>&1 || true; grep -E "cells:|Mesh OK|Failed" log.checkMesh || true
+foamFormatConvert > log.foamFormatConvert 2>&1      # ascii mesh for the Python post-processor
+
+sed -i "s/numberOfSubdomains .*/numberOfSubdomains $NP;/; s/n (.*);/n ($NP 1 1);/" system/decomposeParDict
+decomposePar -force > log.decomposePar 2>&1
+run() { if [ "$NP" -gt 1 ]; then mpirun -np "$NP" simpleFoam -parallel; else simpleFoam; fi; }
+set_ctrl() { sed -i "s/^endTime .*/endTime           $1;/; s/^writeInterval .*/writeInterval     $2;/" system/controlDict; }
+
+log "4/6 simpleFoam 0-700 (settling)";      set_ctrl 700 700;  run > log.simpleFoam.1 2>&1
+log "5/6 simpleFoam 700-1200 (sampling)";   set_ctrl 1200 20;  run > log.simpleFoam.2 2>&1
+if [ "$NP" -gt 1 ]; then reconstructPar > log.reconstructPar 2>&1; fi
+foamToVTK -legacy -latestTime > log.foamToVTK 2>&1
+cd ..
+log "6/6 post-processing"; python3 -m agamemnon_cfd post
+echo "done: results/summary.json, results/figures/"
